@@ -1,0 +1,12 @@
+name: flux
+services:
+  flux:
+    image: ghcr.io/jobberns82/flux:latest
+    container_name: flux
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    environment:
+      TZ: Europe/Amsterdam
+    volumes:
+      - /DATA/AppData/flux/data:/data

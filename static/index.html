@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>Flux</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
+<header class="top">
+  <a class="brand" href="#now" aria-label="Flux"><img src="/logo.svg" alt=""><span>Flux</span></a>
+  <span class="pill live" id="livePill"><i></i><b id="liveText">Laden</b></span>
+  <nav class="tabs" id="tabs" aria-label="Pagina's">
+    <button data-view="now" class="on"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Nu</span></button>
+    <button data-view="day"><svg viewBox="0 0 24 24"><path d="M3 18h4v-6H3zM10 18h4V6h-4zM17 18h4v-9h-4z"/></svg><span>Dag</span></button>
+    <button data-view="history"><svg viewBox="0 0 24 24"><path d="M4 5v14h16M8 15l3-4 3 2 5-7"/></svg><span>Overzicht</span></button>
+    <button data-view="saldo"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M6 21h12M5 11l-2 5a3 3 0 0 0 4 0zm14 0-2 5a3 3 0 0 0 4 0z"/></svg><span>Salderen</span></button>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="themeBtn" aria-label="Thema" title="Thema"></button>
+    <button class="icon" id="gearBtn" aria-label="Instellingen" title="Instellingen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- NU -->
+  <section class="view on" id="v-now">
+    <div class="card hero reveal">
+      <div class="hero-head">
+        <div>
+          <span class="eyebrow" id="heroEyebrow">Nu</span>
+          <h1 id="heroTitle">Even laden…</h1>
+          <p class="sub" id="heroSub"></p>
+        </div>
+        <div class="bignum"><b id="heroBig">0</b><span id="heroUnit">W</span></div>
+      </div>
+      <svg id="scene" class="scene" viewBox="0 0 960 400" role="img" aria-label="Energiestroom tussen panelen, huis en net"></svg>
+      <div class="chiprow" id="chipRow" hidden></div>
+    </div>
+
+    <div class="grid stats">
+      <div class="card stat reveal" style="--c:var(--solar)"><i class="ico" data-i="sun"></i><span class="lbl">Opgewekt vandaag</span><b class="val" id="stSolar">–</b><span class="note" id="stSolarN"></span></div>
+      <div class="card stat ringcard reveal" style="--c:var(--export)"><svg class="ring" viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/><circle class="pr" id="ringSelf" cx="22" cy="22" r="18" pathLength="100"/></svg><div><span class="lbl">Eigen verbruik</span><b class="val" id="stSelf">–</b><span class="note">van je opbrengst zelf gebruikt</span></div></div>
+      <div class="card stat ringcard reveal" style="--c:var(--home)"><svg class="ring" viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/><circle class="pr" id="ringAut" cx="22" cy="22" r="18" pathLength="100"/></svg><div><span class="lbl">Zelfvoorzienend</span><b class="val" id="stAut">–</b><span class="note">van je verbruik uit eigen zon</span></div></div>
+      <div class="card stat reveal" style="--c:var(--import)"><i class="ico" data-i="euro"></i><span class="lbl">Stroomkosten vandaag</span><b class="val" id="stCost">–</b><span class="note" id="stCostN"></span></div>
+      <div class="card stat reveal" style="--c:var(--gas)"><i class="ico" data-i="flame"></i><span class="lbl">Gas vandaag</span><b class="val" id="stGas">–</b><span class="note" id="stGasN"></span></div>
+    </div>
+
+    <div class="sect-head"><h2>Slim voor jou</h2></div>
+    <div class="grid tips" id="tips"></div>
+
+    <div class="sect-head"><h2>Panelen</h2><span class="muted" id="panelSum"></span></div>
+    <div class="card reveal"><div class="roof" id="roof"></div><p class="muted small" id="roofNote"></p></div>
+  </section>
+
+  <!-- DAG -->
+  <section class="view" id="v-day">
+    <div class="card reveal">
+      <div class="dayhead">
+        <button class="icon" id="dPrev" aria-label="Vorige dag"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="daytitle"><b id="dTitle">Vandaag</b><span class="muted" id="dSub"></span></div>
+        <button class="icon" id="dNext" aria-label="Volgende dag"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="legend"><span style="--c:var(--solar)">Opgewekt</span><span style="--c:var(--home)">Verbruik</span><span style="--c:var(--grid)">Net (afname/terug)</span></div>
+      <div class="chart" id="dayChart"></div>
+    </div>
+    <div class="grid stats4" id="dayStats"></div>
+  </section>
+
+  <!-- OVERZICHT -->
+  <section class="view" id="v-history">
+    <div class="card reveal">
+      <div class="rangehead">
+        <h2>Opbrengst en afname</h2>
+        <div class="seg" id="range"><button data-d="7">7 d</button><button data-d="30" class="on">30 d</button><button data-d="90">90 d</button><button data-d="365">1 jaar</button></div>
+      </div>
+      <div class="legend"><span style="--c:var(--solar)">Opgewekt</span><span style="--c:var(--import)">Afgenomen</span><span style="--c:var(--export)">Teruggeleverd</span></div>
+      <div class="chart" id="histChart"></div>
+    </div>
+    <div class="grid stats4" id="histStats"></div>
+  </section>
+
+  <!-- SALDEREN -->
+  <section class="view" id="v-saldo">
+    <div class="card saldo-hero reveal">
+      <span class="eyebrow">Salderen stopt op 1 januari 2027</span>
+      <h1 id="countdown">–</h1>
+      <p class="sub">Tot nu telt wat je teruglevert af tegen wat je afneemt. Daarna krijg je een lagere vergoeding en betaal je soms terugleverkosten. Speel hieronder met de cijfers.</p>
+    </div>
+    <div class="grid two">
+      <div class="card reveal">
+        <h2>Jouw jaar, geschat</h2>
+        <div class="compare">
+          <div class="col" style="--c:var(--export)"><span class="lbl">Met salderen (nu)</span><b id="cNow">–</b><i class="bar"><u id="bNow"></u></i></div>
+          <div class="col" style="--c:var(--import)"><span class="lbl">Zonder salderen (2027)</span><b id="cNext">–</b><i class="bar"><u id="bNext"></u></i></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <div class="card reveal">
+        <h2>Speel mee</h2>
+        <label class="slider"><span>Wat je krijgt per teruggeleverde kWh <b id="oSell"></b></span><input type="range" id="iSell" min="0" max="0.2" step="0.005"></label>
+        <label class="slider"><span>Terugleverkosten per kWh <b id="oFee"></b></span><input type="range" id="iFee" min="0" max="0.25" step="0.005"></label>
+        <label class="slider"><span>Prijs per afgenomen kWh <b id="oBuy"></b></span><input type="range" id="iBuy" min="0.15" max="0.45" step="0.005"></label>
+        <label class="slider"><span>Verbruik naar de middag schuiven <b id="oShift"></b></span><input type="range" id="iShift" min="0" max="100" step="5"></label>
+        <p class="muted small">Schuiven = wasmachine, vaatwasser, warmtepomp en laden overdag in plaats van 's avonds. Een thuisbatterij werkt hetzelfde.</p>
+      </div>
+    </div>
+    <div class="grid three" id="saldoFacts"></div>
+  </section>
+</main>
+
+<!-- Instellingen -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <form class="sheet-body" id="settings" autocomplete="off">
+    <div class="sheet-head"><h2>Instellingen</h2><button type="button" class="icon" id="sheetClose" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <label class="switch"><input type="checkbox" name="demo"><i></i><span><b>Demomodus</b><small>Verzonnen cijfers, om de app te bekijken</small></span></label>
+    <fieldset><legend>Apparaten</legend>
+      <label>HomeWizard P1 (adres)<input name="p1_host" placeholder="192.168.1.20" inputmode="url"></label>
+      <label>Enphase IQ Gateway (adres)<input name="envoy_host" placeholder="192.168.1.21" inputmode="url"></label>
+      <label>Enphase toegangscode<input name="envoy_token" type="password" placeholder="Plak hier je token"></label>
+    </fieldset>
+    <fieldset><legend>Prijzen</legend>
+      <div class="two-in"><label>Afname €/kWh<input name="price_buy" type="number" step="0.001"></label><label>Teruglevering €/kWh<input name="price_sell" type="number" step="0.001"></label></div>
+      <div class="two-in"><label>Terugleverkosten 2027<input name="feedin_cost_2027" type="number" step="0.001"></label><label>Gas €/m³<input name="gas_price" type="number" step="0.01"></label></div>
+    </fieldset>
+    <fieldset><legend>Installatie</legend>
+      <div class="two-in"><label>Aantal panelen<input name="panels" type="number" min="1" max="60"></label><label>Wattpiek per paneel<input name="panel_wp" type="number" min="100" max="700"></label></div>
+    </fieldset>
+    <button class="primary" type="submit">Opslaan</button>
+    <p class="muted small" id="saveMsg"></p>
+  </form>
+</div>
+
+<div class="tip" id="tooltip" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>
